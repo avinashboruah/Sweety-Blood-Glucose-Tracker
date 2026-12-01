@@ -1,1 +1,8 @@
-*.md
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+Sweety_Assignment_Checklist.md
+Sweety_Task_Breakdown.md
