@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sweety_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sweety_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-sweety}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - compose_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-sweety_user} -d $${POSTGRES_DB:-sweety}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sweety_user}:${POSTGRES_PASSWORD:-sweety_pass}@db:5432/${POSTGRES_DB:-sweety}
+      JWT_SECRET: ${JWT_SECRET:-sweety_docker_dev_secret_change_in_production}
+    ports:
+      - "${SERVER_PORT:-5000}:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+    restart: unless-stopped
+    ports:
+      - "${CLIENT_PORT:-5173}:80"
+    depends_on:
+      - server
+
+volumes:
+  compose_pgdata:

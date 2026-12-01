@@ -125,6 +125,30 @@ The seed script is idempotent (safe to re-run) and creates a demo account with s
 
 ## Running the Application
 
+### Option A — One-command Docker Compose (Recommended)
+
+From the project root (make sure port `5432`, `5000`, and `5173` are free):
+
+```bash
+docker compose up --build
+```
+
+In another terminal, seed the demo account (`demo@sweety.app` / `demo1234`):
+
+```bash
+docker compose exec server npm run seed
+```
+
+Open **`http://localhost:5173`** in your browser. Nginx serves the production React build and proxies `/api/*` requests to the backend container, which automatically applies database migrations on startup.
+
+To stop containers:
+
+```bash
+docker compose down
+```
+
+### Option B — Local Development Servers
+
 Start the backend and frontend in separate terminals:
 
 1. **Backend (`http://localhost:5000`):**
@@ -229,4 +253,3 @@ Optional query parameter: `?date=YYYY-MM-DD` (defaults to today).
 - Switch token transport to `HttpOnly`, `Secure`, `SameSite` cookies for stronger XSS protection.
 - Add pagination (`?page=&limit=`) on `GET /api/readings` for long-term logs.
 - Add interactive trend charts on the Reports page and React Testing Library component tests.
-- Add a `docker-compose.yml` to orchestrate PostgreSQL, backend, and frontend with a single command.
