@@ -1,8 +1,8 @@
 const AppError = require('../utils/AppError');
 
-/**
+
 // Central Express error handler returning a consistent JSON error payload.
- */
+ 
 const errorMiddleware = (err, _req, res, _next) => {
   if (err instanceof AppError) {
     return res.status(err.status).json({ error: err.message });

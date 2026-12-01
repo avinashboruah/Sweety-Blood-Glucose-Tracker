@@ -4,9 +4,9 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const getTrimmedString = (value) => (typeof value === 'string' ? value.trim() : '');
 
-/**
- * Validates and normalizes email and password fields shared by register and login.
- */
+
+//Validates and normalizes email and password fields shared by register and login.
+
 const validateCredentials = (body = {}) => {
   const email = getTrimmedString(body?.email).toLowerCase();
   const password = typeof body?.password === 'string' ? body.password : '';
@@ -18,9 +18,9 @@ const validateCredentials = (body = {}) => {
   return { email, password };
 };
 
-/**
- * Validates registration payload fields.
- */
+
+// Validates registration payload fields.
+ 
 const validateRegisterInput = (body = {}) => {
   const name = getTrimmedString(body?.name);
   if (!name) {

@@ -1,9 +1,9 @@
 const jwt = require('jsonwebtoken');
 const AppError = require('../utils/AppError');
 
-/**
- * Verifies the Bearer JWT and attaches `req.userId` to the request.
- */
+
+ // Verifies the Bearer JWT and attaches `req.userId` to the request.
+ 
 const authMiddleware = (req, _res, next) => {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith('Bearer ')) {
