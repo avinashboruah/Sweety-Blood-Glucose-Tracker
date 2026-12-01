@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AlertBanner from '../components/AlertBanner';
+import GlucoseTrendChart from '../components/GlucoseTrendChart';
 import ReadingList from '../components/ReadingList';
 import { reportsApi } from '../services/api';
 import { formatDisplayDate, getTodayDateString } from '../utils/readings';
@@ -143,18 +144,22 @@ export default function ReportsPage() {
             ))}
           </section>
 
-          {reportType === 'daily' && Array.isArray(report.readings) && (
-            <section className="paper-sheet overflow-hidden">
-              <div className="px-4 sm:px-5 py-3.5 border-b border-[#ece3d5] bg-[#faf6ee] flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#221f1b]">
-                  Readings on {formatDisplayDate(report.dateRange.start)}
-                </h2>
-                <span className="font-mono-num text-xs text-[#655e54]">
-                  {report.count} {report.count === 1 ? 'entry' : 'entries'}
-                </span>
-              </div>
-              <ReadingList readings={report.readings} />
-            </section>
+          {reportType === 'daily' ? (
+            Array.isArray(report.readings) && (
+              <section className="paper-sheet overflow-hidden">
+                <div className="px-4 sm:px-5 py-3.5 border-b border-[#ece3d5] bg-[#faf6ee] flex items-center justify-between">
+                  <h2 className="text-base font-bold text-[#221f1b]">
+                    Readings on {formatDisplayDate(report.dateRange.start)}
+                  </h2>
+                  <span className="font-mono-num text-xs text-[#655e54]">
+                    {report.count} {report.count === 1 ? 'entry' : 'entries'}
+                  </span>
+                </div>
+                <ReadingList readings={report.readings} />
+              </section>
+            )
+          ) : (
+            <GlucoseTrendChart trend={report.trend} />
           )}
         </>
       ) : null}

@@ -72,6 +72,10 @@ describe('Reports API and Calendar Boundaries', () => {
       lowest: 95,
       average: 131.3,
       count: 4,
+      trend: [
+        { date: '2026-10-01', highest: 95, lowest: 95, average: 95, count: 1 },
+        { date: '2026-10-15', highest: 180, lowest: 110, average: 143.3, count: 3 },
+      ],
     });
 
     const monthlyRes = await request(app)
@@ -84,6 +88,10 @@ describe('Reports API and Calendar Boundaries', () => {
       lowest: 100,
       average: 150.5,
       count: 2,
+      trend: [
+        { date: '2026-09-01', highest: 100, lowest: 100, average: 100, count: 1 },
+        { date: '2026-09-30', highest: 201, lowest: 201, average: 201, count: 1 },
+      ],
     });
 
     const userBMonthly = await request(app)
@@ -96,6 +104,7 @@ describe('Reports API and Calendar Boundaries', () => {
       lowest: null,
       average: null,
       count: 0,
+      trend: [],
     });
   });
 

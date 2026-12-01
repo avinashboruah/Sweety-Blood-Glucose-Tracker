@@ -34,6 +34,12 @@ export const formatDisplayDate = (dateStr) => {
   return `${day} ${MONTHS[month - 1]} ${year}`;
 };
 
+export const formatShortDate = (dateStr) => {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr ?? '';
+  const [, month, day] = dateStr.split('-').map(Number);
+  return `${day} ${MONTHS[month - 1]}`;
+};
+
 /**
  * Classifies a glucose reading into a subtle display badge.
  */

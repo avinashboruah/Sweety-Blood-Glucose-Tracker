@@ -13,7 +13,7 @@ Sweety is a full-stack blood glucose tracking web application where registered u
   - `AFTER_LUNCH` — After lunch
   - `AFTER_DINNER` — After dinner
 - **Server & Client Validation:** Rejects missing values, non-whole numbers (including decimals), out-of-range values (`< 40` or `> 600` mg/dL), invalid slots, future dates, duplicate slots, and >4 daily entries with clear error messages.
-- **Reports:** Daily, Month-to-date, and Previous-month summaries showing highest, lowest, average (rounded to 1 decimal place), total count, and daily reading breakdown, with friendly empty states.
+- **Reports:** Daily, Month-to-date, and Previous-month summaries showing highest, lowest, average (rounded to 1 decimal place), total count, daily reading breakdown, interactive Recharts trend line charts, and friendly empty states.
 - **Papermorphism UI:** Tactile paper-inspired React interface built with Tailwind CSS v4.
 
 ---
@@ -22,7 +22,7 @@ Sweety is a full-stack blood glucose tracking web application where registered u
 
 | Area | Technology |
 | --- | --- |
-| Frontend | React 19, Vite, React Router, Axios, Tailwind CSS v4 |
+| Frontend | React 19, Vite, React Router, Axios, Tailwind CSS v4, Recharts |
 | Backend | Node.js, Express 5 |
 | Database | PostgreSQL (`pg`) |
 | Auth & Security | `bcrypt`, `jsonwebtoken` (JWT) |
@@ -227,8 +227,8 @@ Optional query parameter: `?date=YYYY-MM-DD` (defaults to today).
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
 | `GET` | `/api/reports/daily` | Bearer JWT | Summary stats + ordered `readings` for the selected date |
-| `GET` | `/api/reports/month-to-date` | Bearer JWT | Summary stats from the 1st of the month through the selected date |
-| `GET` | `/api/reports/monthly` | Bearer JWT | Summary stats for the complete previous calendar month |
+| `GET` | `/api/reports/month-to-date` | Bearer JWT | Summary stats + daily `trend` series from the 1st of the month through the selected date |
+| `GET` | `/api/reports/monthly` | Bearer JWT | Summary stats + daily `trend` series for the complete previous calendar month |
 
 ---
 
@@ -252,4 +252,4 @@ Optional query parameter: `?date=YYYY-MM-DD` (defaults to today).
 ### Possible Future Improvements
 - Switch token transport to `HttpOnly`, `Secure`, `SameSite` cookies for stronger XSS protection.
 - Add pagination (`?page=&limit=`) on `GET /api/readings` for long-term logs.
-- Add interactive trend charts on the Reports page and React Testing Library component tests.
+- Add React Testing Library component tests for the frontend reading form and pages.

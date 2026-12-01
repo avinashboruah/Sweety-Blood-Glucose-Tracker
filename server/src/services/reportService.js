@@ -31,6 +31,33 @@ const getSummaryStats = async (userId, { start, end }) => {
 };
 
 /**
+ * Aggregates per-day glucose statistics in ascending calendar order for charts.
+ */
+const getDailyTrend = async (userId, { start, end }) => {
+  const { rows } = await pool.query(
+    `SELECT
+       TO_CHAR(date, 'YYYY-MM-DD') AS date,
+       MAX(value) AS highest,
+       MIN(value) AS lowest,
+       ROUND(AVG(value), 1) AS average,
+       COUNT(*)::int AS count
+     FROM readings
+     WHERE user_id = $1 AND date BETWEEN $2 AND $3
+     GROUP BY date
+     ORDER BY date ASC`,
+    [userId, start, end]
+  );
+
+  return rows.map((row) => ({
+    date: row.date,
+    highest: row.highest,
+    lowest: row.lowest,
+    average: Number(row.average),
+    count: row.count,
+  }));
+};
+
+/**
  * Builds a daily, month-to-date, or previous-month report for the user.
  */
 const getReport = async (userId, type, rawDate) => {
@@ -44,7 +71,10 @@ const getReport = async (userId, type, rawDate) => {
     return { dateRange, ...summary, readings };
   }
 
-  return { dateRange, ...summary };
+  const trend =
+    summary.count === 0 ? [] : await getDailyTrend(userId, dateRange);
+
+  return { dateRange, ...summary, trend };
 };
 
 module.exports = {
