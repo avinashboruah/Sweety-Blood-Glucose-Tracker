@@ -40,61 +40,61 @@ export default function AuthFormCard({
   children,
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 lg:p-12">
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Editorial Logbook Panel (Desktop) */}
-        <aside className="hidden lg:flex lg:col-span-6 paper-sheet p-8 xl:p-9 flex-col justify-between gap-8 bg-[#fcf9f2]">
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <img src="/favicon.svg" alt="Sweety logo" className="h-10 w-10" />
+    <div className="min-h-screen w-full flex items-center px-4 sm:px-8 lg:px-12 py-6 sm:py-10">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+        {/* Full-width Editorial Logbook Panel (Desktop) */}
+        <aside className="hidden lg:flex lg:col-span-7 paper-sheet p-8 xl:p-12 flex-col justify-between gap-8 bg-[#fcf9f2]">
+          <div className="space-y-8">
+            <div className="flex items-center gap-3.5">
+              <img src="/favicon.svg" alt="Sweety logo" className="h-11 w-11" />
               <div>
-                <p className="font-serif text-xl font-bold leading-none text-[#221f1b]">
+                <p className="font-serif text-2xl font-bold leading-none text-[#221f1b]">
                   Sweety
                 </p>
-                <p className="text-[11px] uppercase tracking-widest text-[#655e54] mt-1">
+                <p className="text-xs uppercase tracking-widest text-[#655e54] mt-1">
                   Personal Glucose Logbook
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2.5 border-t border-[#ece3d5] pt-6">
-              <h2 className="text-3xl font-bold text-[#221f1b] leading-tight">
+            <div className="space-y-3 border-t border-[#ece3d5] pt-8">
+              <h2 className="text-3xl xl:text-4xl font-bold text-[#221f1b] leading-tight">
                 Calm, structured daily glucose tracking.
               </h2>
-              <p className="text-sm text-[#655e54] leading-relaxed">
-                Keep a clear record of your daily readings and spot monthly patterns at a glance.
+              <p className="text-base text-[#655e54] leading-relaxed max-w-2xl">
+                Keep a clear record of your daily readings, monitor post-meal patterns, and inspect monthly trends at a glance.
               </p>
             </div>
 
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-1 xl:grid-cols-3 gap-4">
               {LOGBOOK_HIGHLIGHTS.map((item) => (
                 <li
                   key={item.title}
-                  className="paper-sheet-flat p-4 flex items-start gap-3"
+                  className="paper-sheet-flat p-5 flex flex-col gap-2"
                 >
-                  <span className="mt-1 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#2c5e4f]" />
-                  <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#2c5e4f]" />
                     <p className="text-sm font-semibold text-[#221f1b]">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#655e54] leading-relaxed">
-                      {item.description}
-                    </p>
                   </div>
+                  <p className="text-xs text-[#655e54] leading-relaxed">
+                    {item.description}
+                  </p>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="space-y-2 border-t border-[#ece3d5] pt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#655e54]">
+          <div className="space-y-2.5 border-t border-[#ece3d5] pt-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#655e54]">
               Daily Check-In Slots
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {SLOT_TAGS.map((label) => (
                 <span
                   key={label}
-                  className="text-xs font-medium px-2.5 py-1 rounded-full border border-[#d8cebe] bg-[#fffdf8] text-[#3b352e]"
+                  className="text-xs font-medium px-3 py-1.5 rounded-full border border-[#d8cebe] bg-[#fffdf8] text-[#3b352e]"
                 >
                   {label}
                 </span>
@@ -104,16 +104,16 @@ export default function AuthFormCard({
         </aside>
 
         {/* Auth Form Sheet */}
-        <div className="lg:col-span-6 w-full max-w-md mx-auto lg:max-w-none paper-stack">
-          <div className="paper-sheet p-7 sm:p-9 space-y-5">
-            <div className="flex items-center gap-2.5 lg:hidden pb-2 border-b border-[#ece3d5]">
+        <div className="lg:col-span-5 w-full paper-stack flex">
+          <div className="paper-sheet w-full p-6 sm:p-9 xl:p-10 flex flex-col justify-center space-y-5">
+            <div className="flex items-center gap-2.5 lg:hidden pb-3 border-b border-[#ece3d5]">
               <img src="/favicon.svg" alt="Sweety logo" className="h-8 w-8" />
               <span className="font-serif text-lg font-bold text-[#221f1b]">
                 Sweety
               </span>
             </div>
 
-            <div className="space-y-1 border-b border-[#ece3d5] pb-4">
+            <div className="space-y-1.5 border-b border-[#ece3d5] pb-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#2c5e4f]">
                 Sweety Glucose Tracker
               </p>
@@ -138,7 +138,7 @@ export default function AuthFormCard({
               </button>
             </form>
 
-            <p className="text-center text-sm text-[#655e54] pt-2 border-t border-[#ece3d5]">
+            <p className="text-center text-sm text-[#655e54] pt-3 border-t border-[#ece3d5]">
               {footerText}{' '}
               <Link
                 to={footerTo}
