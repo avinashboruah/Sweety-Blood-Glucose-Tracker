@@ -234,7 +234,19 @@ Optional query parameter: `?date=YYYY-MM-DD` (defaults to today).
 
 ## Screenshots / Demo
 
-> Add screenshots or a 2–3 minute demo video link here after capturing your walkthrough (Task 8.3).
+- **Demo walkthrough video (~1 min):** [docs/demo.mp4](docs/demo.mp4)
+
+### Login
+![Sweety Login Page](docs/screenshots/01-login.png)
+
+### Dashboard (Daily 4-Slot Logbook & Monthly Overview)
+![Sweety Dashboard](docs/screenshots/02-dashboard.png)
+
+### Reports — Daily Breakdown & Distribution
+![Sweety Daily Report](docs/screenshots/03-reports-daily.png)
+
+### Reports — Month-to-Date Trend Chart
+![Sweety Monthly Trend Report](docs/screenshots/04-reports-monthly-trend.png)
 
 ---
 
