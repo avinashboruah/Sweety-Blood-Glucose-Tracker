@@ -6,7 +6,8 @@ Sweety is a full-stack blood glucose tracking web application where registered u
 
 ## Screenshots & Demo
 
-- **Demo walkthrough video (~1 min, 554 KB):** [docs/demo.mp4](docs/demo.mp4)
+### Walkthrough
+![Sweety Demo Walkthrough](docs/demo.gif)
 
 ### Login
 ![Sweety Login Page](docs/screenshots/01-login.png)
