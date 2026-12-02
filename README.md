@@ -4,6 +4,24 @@ Sweety is a full-stack blood glucose tracking web application where registered u
 
 ---
 
+## Screenshots & Demo
+
+- **Demo walkthrough video (~1 min, 554 KB):** [docs/demo.mp4](docs/demo.mp4)
+
+### Login
+![Sweety Login Page](docs/screenshots/01-login.png)
+
+### Dashboard (Daily 4-Slot Logbook & Monthly Overview)
+![Sweety Dashboard](docs/screenshots/02-dashboard.png)
+
+### Reports — Daily Breakdown & Distribution
+![Sweety Daily Report](docs/screenshots/03-reports-daily.png)
+
+### Reports — Month-to-Date Trend Chart
+![Sweety Monthly Trend Report](docs/screenshots/04-reports-monthly-trend.png)
+
+---
+
 ## Features
 
 - **User Authentication & Isolation:** Account registration and login with `bcrypt`-hashed passwords, JWT bearer authentication, and strict user-level data isolation.
@@ -229,24 +247,6 @@ Optional query parameter: `?date=YYYY-MM-DD` (defaults to today).
 | `GET` | `/api/reports/daily` | Bearer JWT | Summary stats + ordered `readings` for the selected date |
 | `GET` | `/api/reports/month-to-date` | Bearer JWT | Summary stats + daily `trend` series from the 1st of the month through the selected date |
 | `GET` | `/api/reports/monthly` | Bearer JWT | Summary stats + daily `trend` series for the complete previous calendar month |
-
----
-
-## Screenshots / Demo
-
-- **Demo walkthrough video (~1 min):** [docs/demo.mp4](docs/demo.mp4)
-
-### Login
-![Sweety Login Page](docs/screenshots/01-login.png)
-
-### Dashboard (Daily 4-Slot Logbook & Monthly Overview)
-![Sweety Dashboard](docs/screenshots/02-dashboard.png)
-
-### Reports — Daily Breakdown & Distribution
-![Sweety Daily Report](docs/screenshots/03-reports-daily.png)
-
-### Reports — Month-to-Date Trend Chart
-![Sweety Monthly Trend Report](docs/screenshots/04-reports-monthly-trend.png)
 
 ---
 
