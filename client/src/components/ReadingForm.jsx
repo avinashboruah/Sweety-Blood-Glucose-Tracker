@@ -82,19 +82,19 @@ export default function ReadingForm({
           />
         </label>
 
-        <div className="sm:col-span-3 flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[#ece3d5]">
+        <div className="sm:col-span-3 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2 border-t border-[#ece3d5]">
           <button
             type="button"
             onClick={onCancel}
             disabled={submitting}
-            className="paper-btn"
+            className="paper-btn w-full sm:w-auto"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="paper-btn paper-btn-primary"
+            className="paper-btn paper-btn-primary w-full sm:w-auto"
           >
             {submitting ? 'Saving...' : isEditing ? 'Save changes' : 'Save reading'}
           </button>

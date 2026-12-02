@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import AlertBanner from '../components/AlertBanner';
 import GlucoseTrendChart from '../components/GlucoseTrendChart';
 import ReadingList from '../components/ReadingList';
+import StatCards from '../components/StatCards';
 import { reportsApi } from '../services/api';
 import { formatDisplayDate, getTodayDateString } from '../utils/readings';
 
@@ -9,13 +10,6 @@ const REPORT_TABS = [
   { id: 'daily', label: 'Daily' },
   { id: 'month-to-date', label: 'Month-to-date' },
   { id: 'monthly', label: 'Previous month' },
-];
-
-const STAT_DEFINITIONS = [
-  { key: 'highest', label: 'Highest reading', unit: 'mg/dL' },
-  { key: 'lowest', label: 'Lowest reading', unit: 'mg/dL' },
-  { key: 'average', label: 'Average reading', unit: 'mg/dL' },
-  { key: 'count', label: 'Total readings', unit: '' },
 ];
 
 export default function ReportsPage() {
@@ -54,9 +48,18 @@ export default function ReportsPage() {
       : `${formatDisplayDate(report.dateRange.start)} – ${formatDisplayDate(report.dateRange.end)}`
     : formatDisplayDate(selectedDate);
 
+  const statItems = report
+    ? [
+        { label: 'Highest reading', value: report.highest, unit: 'mg/dL' },
+        { label: 'Lowest reading', value: report.lowest, unit: 'mg/dL' },
+        { label: 'Average reading', value: report.average, unit: 'mg/dL' },
+        { label: 'Total readings', value: report.count, unit: '' },
+      ]
+    : [];
+
   return (
     <div className="space-y-6">
-      <section className="paper-sheet p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <section className="paper-sheet p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#2c5e4f]">
             Analytics & Summaries
@@ -65,11 +68,12 @@ export default function ReportsPage() {
             Glucose Reports
           </h1>
           <p className="text-sm text-[#655e54] mt-1">
-            Range: <span className="font-semibold text-[#221f1b]">{dateRangeLabel}</span>
+            Date range:{' '}
+            <span className="font-semibold text-[#221f1b]">{dateRangeLabel}</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <input
             type="date"
             aria-label="Select report reference date"
@@ -77,13 +81,13 @@ export default function ReportsPage() {
             onChange={(e) => {
               if (e.target.value) setSelectedDate(e.target.value);
             }}
-            className="paper-input w-auto font-mono-num text-sm"
+            className="paper-input w-full sm:w-auto font-mono-num text-sm"
           />
           {selectedDate !== getTodayDateString() && (
             <button
               type="button"
               onClick={() => setSelectedDate(getTodayDateString())}
-              className="paper-btn text-sm"
+              className="paper-btn w-full sm:w-auto text-sm"
             >
               Today
             </button>
@@ -126,23 +130,7 @@ export default function ReportsPage() {
         </section>
       ) : report ? (
         <>
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {STAT_DEFINITIONS.map((stat) => (
-              <div key={stat.key} className="paper-sheet p-4 sm:p-5 space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#655e54]">
-                  {stat.label}
-                </p>
-                <p className="font-mono-num text-2xl sm:text-3xl font-bold text-[#221f1b]">
-                  {report[stat.key] ?? '—'}
-                  {stat.unit && report[stat.key] !== null && (
-                    <span className="text-xs font-normal text-[#655e54] ml-1">
-                      {stat.unit}
-                    </span>
-                  )}
-                </p>
-              </div>
-            ))}
-          </section>
+          <StatCards items={statItems} />
 
           {reportType === 'daily' ? (
             Array.isArray(report.readings) && (
