@@ -14,7 +14,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-[#d8cebe] bg-[#fffdf8]/95 backdrop-blur-xs sticky top-0 z-20">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-4 sm:gap-7">
             <NavLink to="/dashboard" className="flex items-center gap-2.5 group">
               <img
@@ -63,7 +63,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
         <Outlet />
       </main>
     </div>
